@@ -14,17 +14,26 @@ tablePath = dataFolder + r'\EFI_inventory_dataQ1.csv'
 # tree location measurments table:
 locMeasPath = dataFolder + r'\EFI_inventory_dataQ1_locationMeasurments.csv'
 
-# plot origin absolute coordinates:
+# plot lower left origin absolute coordinates:
 ll_lat = 47.412213
 ll_lon = 15.247787
+
+
 
 # convert to wgs84/utm33N (EPSG:32633) as this is local projection for Burck Mur:
 transformer = Transformer.from_crs("EPSG:4326", "EPSG:32633", always_xy=True)
 ll_x, ll_y = transformer.transform(ll_lon, ll_lat)
 
+# correct the LL plot corrdinates to the 1st quadrant center point (quadrant is 30mx30m)
+ll_xc1, ll_yc1 = ll_x + 0.5 * 30 + 15 , ll_y + 0.5 * 30 - 15
+
+
 # read the data
 rawTable = pd.read_csv(tablePath)
 locMeas = pd.read_csv(locMeasPath)
+
+# plot azimuth (deg):
+PlotAZ = locMeas['Plot azimuth'][0]
 
 
 # select only plot Q1:
@@ -51,14 +60,15 @@ locMeas = locMeas.rename(columns={"Tree No": "treeId"})
 # -------------------------------
 # calculate my coordinates:
 # convert to counterclocwise measured from x-axis:
-az_y_cw = locMeas["AZ"]              # degrees, 0 at +Y, clockwise
-alpha_x_ccw_deg = (90 - az_y_cw) % 360
+az_y_cw = locMeas["AZ"]   +   PlotAZ        # degrees, 0 at +Y, clockwise
+#az_y_cw = locMeas["AZ"]
+alpha_x_ccw_deg = (az_y_cw) % 360
 alpha = np.deg2rad(alpha_x_ccw_deg)
 
 r = locMeas["D"]
 #
-locMeas["x_calc"] = r * np.cos(alpha)
-locMeas["y_calc"] = r * np.sin(alpha)
+locMeas["x_calc"] = r * np.sin(alpha)
+locMeas["y_calc"] = r * np.cos(alpha)
 
 plt.figure(figsize=(8, 8))
 plt.scatter(locMeas["x_calc"], locMeas["y_calc"], s=10)
@@ -74,8 +84,8 @@ plt.tight_layout()
 plt.savefig(dataFolder + r'\locMeas_plot.png', dpi=150)
 
 # convert to utm 33N/wgs84 (epsg:32633)
-locMeas["x_proj"] = ll_x + locMeas["x_calc"]
-locMeas["y_proj"] = ll_y + locMeas["y_calc"]
+locMeas["x_proj"] = ll_xc1 + locMeas["x_calc"]
+locMeas["y_proj"] = ll_yc1 + locMeas["y_calc"]
 
 # plotting
 plt.figure(figsize=(8, 8))
@@ -106,3 +116,5 @@ gdf = gpd.GeoDataFrame(
 # ---------------------------
 gdf.to_parquet(dataFolder + r'\BruckMur_2026_05_19_inventory_efi_treeLoc_UTM33N.parquet', compression=None)
 gdf.to_file(dataFolder + r'\BruckMur_2026_05_19_inventory_efi_treeLoc_UTM33N.geojson', driver='GeoJSON')
+
+
