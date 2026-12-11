@@ -9,10 +9,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 # path to the table:
-dataFolder = r'c:\Users\milenkovic\OneDrive - IIASA\Projects\C4C\data\BruckMur'
-tablePath = dataFolder + r'\EFI_inventory_dataQ1.csv'
+dataFolder = '/home/milenkovic/hdrive/Data/C4C/BruckMur/'
+tablePath = dataFolder + r'EFI_inventory_dataQ1.csv'
 # tree location measurments table:
-locMeasPath = dataFolder + r'\EFI_inventory_dataQ1_locationMeasurments.csv'
+locMeasPath = dataFolder + r'EFI_inventory_dataQ1_locationMeasurments.csv'
 
 # plot origin absolute coordinates:
 ll_lat = 47.412213
@@ -70,7 +70,7 @@ plt.ylabel("y in QMP")
 plt.title("Tree Locations")
 plt.axis("equal")  # keeps aspect ratio square so coords aren't distorted
 plt.tight_layout()
-plt.savefig(dataFolder + r'\locMeas_plot.png', dpi=150)
+plt.savefig(dataFolder + r'locMeas_plot.png', dpi=150)
 
 # convert to utm 33N/wgs84 (epsg:32633)
 locMeas["x_proj"] = ll_xc1 + locMeas["x_calc"]
@@ -88,7 +88,7 @@ plt.ylabel("y utm33n")
 plt.title("Tree Locations")
 plt.axis("equal")  # keeps aspect ratio square so coords aren't distorted
 plt.tight_layout()
-plt.savefig(dataFolder + r'\locMeas_plot_utm33N.png', dpi=150)
+plt.savefig(dataFolder + r'locMeas_plot_utm33N.png', dpi=150)
 # --------------------------------
 # mearge tables and make geopandas dataset
 # --------------------------------
@@ -103,7 +103,7 @@ gdf = gpd.GeoDataFrame(
 # ---------------------------
 # export the data
 # ---------------------------
-gdf.to_parquet(dataFolder + r'\BruckMur_2026_05_19_inventory_efi_treeLoc_UTM33N.parquet', compression=None)
-gdf.to_file(dataFolder + r'\BruckMur_2026_05_19_inventory_efi_treeLoc_UTM33N.geojson', driver='GeoJSON')
+gdf.to_parquet(dataFolder + r'BruckMur_2026_05_19_inventory_efi_treeLoc_UTM33N.parquet', compression=None)
+gdf.to_file(dataFolder + r'BruckMur_2026_05_19_inventory_efi_treeLoc_UTM33N.geojson', driver='GeoJSON')
 
 

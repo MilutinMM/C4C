@@ -5,8 +5,8 @@ import geopandas as gpd
 import shapely.wkt
 
 # path to the table:
-dataFolder = r'c:\Users\milenkovic\OneDrive - IIASA\Projects\C4C\data\TreeQuestCampaing\October2025'
-tableName = r'\TreeQuest_2025_10_15_sub.csv'
+dataFolder = '/home/milenkovic/hdrive/Data/C4C/BruckMur/TreeQuestCampaing/October2025/'
+tableName = r'TreeQuest_2025_10_15_sub.csv'
 tablePath = dataFolder + tableName
 
 # read the data

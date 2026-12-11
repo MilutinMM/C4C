@@ -2,8 +2,8 @@ import pandas as pd
 import geopandas as gpd
 
 # path to the table:
-dataFolder = r'c:\Users\milenkovic\OneDrive - IIASA\Projects\C4C\data\BruckMur'
-tablePath = dataFolder + r'\3a0edfe5-a586-f561-e229-6714efe6033e_submissions_new_TreeQuest.csv'
+dataFolder = '/home/milenkovic/hdrive/Data/C4C/BruckMur/'
+tablePath = dataFolder + r'3a0edfe5-a586-f561-e229-6714efe6033e_submissions_new_TreeQuest.csv'
 
 # read the data
 rawTable = pd.read_csv(tablePath)
@@ -24,8 +24,8 @@ gdf_app = gpd.GeoDataFrame(rawTable, geometry=gpd.points_from_xy(rawTable["Longi
 # ---------------------------
 # export the data
 # ---------------------------
-gdf_user.to_parquet(dataFolder + r'\BruckMur_2026_05_19_TQ_userLocation.parquet', compression=None)
-gdf_app.to_parquet(dataFolder + r'\BruckMur_2026_05_19_TQ_appLocation.parquet', compression=None)
+gdf_user.to_parquet(dataFolder + r'BruckMur_2026_05_19_TQ_userLocation.parquet', compression=None)
+gdf_app.to_parquet(dataFolder + r'BruckMur_2026_05_19_TQ_appLocation.parquet', compression=None)
 
 
 

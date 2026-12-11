@@ -2,8 +2,8 @@ import pandas as pd
 import geopandas as gpd
 
 # path to the table:
-dataFolder = r'c:\Users\milenkovic\OneDrive - IIASA\Projects\C4C\data\BruckMur'
-tablePath = dataFolder + r'\tree_inventory_structured.csv'
+dataFolder = '/home/milenkovic/hdrive/Data/C4C/BruckMur/'
+tablePath = dataFolder + r'tree_inventory_structured.csv'
 
 # read the data
 rawTable = pd.read_csv(tablePath)
@@ -20,5 +20,5 @@ rawTable = rawTable.rename(columns={"Crown": "note_iiasa"})
 # ---------------------------
 # export the data
 # ---------------------------
-rawTable.to_parquet(dataFolder + r'\BruckMur_2026_05_19_inventory_iiasa.parquet', compression=None)
+rawTable.to_parquet(dataFolder + r'BruckMur_2026_05_19_inventory_iiasa.parquet', compression=None)
 
